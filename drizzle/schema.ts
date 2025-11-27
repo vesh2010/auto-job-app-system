@@ -69,6 +69,7 @@ export const jobPreferences = mysqlTable("jobPreferences", {
   workArrangement: json("workArrangement"), // Array: ["Remote", "Hybrid", "On-site"]
   excludedCompanies: json("excludedCompanies"), // Array of companies to skip
   excludedKeywords: json("excludedKeywords"), // Array of keywords to avoid
+  requireApprovalBeforeApply: boolean("requireApprovalBeforeApply").default(false),
   isActive: boolean("isActive").default(true),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
@@ -93,12 +94,30 @@ export const jobListings = mysqlTable("jobListings", {
   postedDate: timestamp("postedDate"),
   easyApplyAvailable: boolean("easyApplyAvailable").default(false),
   matchScore: float("matchScore"), // 0-100 based on user preferences
+  approvalStatus: mysqlEnum("approvalStatus", ["pending", "approved", "rejected", "applied"]).default("pending"),
   discoveredAt: timestamp("discoveredAt").defaultNow().notNull(),
   expiresAt: timestamp("expiresAt"),
 });
 
 export type JobListing = typeof jobListings.$inferSelect;
 export type InsertJobListing = typeof jobListings.$inferInsert;
+
+/**
+ * Job approvals table - Tracks manual approvals/rejections of jobs before applying
+ */
+export const jobApprovals = mysqlTable("jobApprovals", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  jobListingId: int("jobListingId").notNull(),
+  linkedinJobId: varchar("linkedinJobId", { length: 255 }),
+  decision: mysqlEnum("decision", ["approved", "rejected"]).notNull(),
+  reason: text("reason"), // Optional reason for rejection
+  decidedAt: timestamp("decidedAt").defaultNow().notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type JobApproval = typeof jobApprovals.$inferSelect;
+export type InsertJobApproval = typeof jobApprovals.$inferInsert;
 
 /**
  * Applications table - Tracks all job applications submitted by the system
@@ -167,3 +186,41 @@ export const automationSettings = mysqlTable("automationSettings", {
 
 export type AutomationSetting = typeof automationSettings.$inferSelect;
 export type InsertAutomationSetting = typeof automationSettings.$inferInsert;
+
+/**
+ * Extracted skills table - Stores skills parsed from user's resume
+ */
+export const extractedSkills = mysqlTable("extractedSkills", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  skills: json("skills"), // Array of extracted skills with proficiency levels
+  experience: json("experience"), // Array of work experience
+  education: json("education"), // Array of education
+  certifications: json("certifications"), // Array of certifications
+  parsedAt: timestamp("parsedAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ExtractedSkill = typeof extractedSkills.$inferSelect;
+export type InsertExtractedSkill = typeof extractedSkills.$inferInsert;
+
+/**
+ * Email notifications table - Stores email notification preferences and history
+ */
+export const emailNotifications = mysqlTable("emailNotifications", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull().unique(),
+  email: varchar("email", { length: 320 }).notNull(),
+  dailySummary: boolean("dailySummary").default(true),
+  interviewAlerts: boolean("interviewAlerts").default(true),
+  offerAlerts: boolean("offerAlerts").default(true),
+  rejectionAlerts: boolean("rejectionAlerts").default(false),
+  newJobsAlert: boolean("newJobsAlert").default(true),
+  unsubscribeToken: varchar("unsubscribeToken", { length: 255 }),
+  lastSummaryAt: timestamp("lastSummaryAt"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type EmailNotification = typeof emailNotifications.$inferSelect;
+export type InsertEmailNotification = typeof emailNotifications.$inferInsert;

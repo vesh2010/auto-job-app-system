@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import Dashboard from "./pages/Dashboard";
 import ProfileSetup from "./pages/ProfileSetup";
 import JobPreferences from "./pages/JobPreferences";
+import JobApproval from "./pages/JobApproval";
 import { useAuth } from "./_core/hooks/useAuth";
 import { Loader2 } from "lucide-react";
 import { Link } from "wouter";
@@ -33,6 +34,9 @@ function Navigation() {
             </Link>
             <Link href="/preferences">
               <a className="text-sm hover:text-primary transition">Preferences</a>
+            </Link>
+            <Link href="/jobs/approval">
+              <a className="text-sm hover:text-primary transition">Review Jobs</a>
             </Link>
             <div className="flex items-center gap-2">
               <span className="text-sm text-muted-foreground">{user.name}</span>
@@ -66,6 +70,7 @@ function Router() {
           <Route path="/dashboard" component={Dashboard} />
           <Route path="/profile" component={ProfileSetup} />
           <Route path="/preferences" component={JobPreferences} />
+          <Route path="/jobs/approval" component={JobApproval} />
         </>
       )}
       <Route path="/404" component={NotFound} />

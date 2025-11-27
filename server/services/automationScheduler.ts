@@ -139,6 +139,7 @@ class AutomationScheduler {
           discoveredAt: new Date(),
           expiresAt: null,
           salary: job.salary ?? null,
+          approvalStatus: "pending",
         })),
         preferences,
         40
@@ -178,15 +179,15 @@ class AutomationScheduler {
         // Save job listing
         await createJobListing({
           userId,
-          linkedinJobId: job.linkedinJobId,
-          title: job.title,
-          company: job.company,
-          location: job.location,
-          salary: job.salary,
-          description: job.description,
-          jobUrl: job.jobUrl,
-          postedDate: job.postedDate,
-          easyApplyAvailable: job.easyApplyAvailable,
+          linkedinJobId: job.linkedinJobId ?? undefined,
+          title: job.title ?? undefined,
+          company: job.company ?? undefined,
+          location: job.location ?? undefined,
+          salary: job.salary ?? undefined,
+          description: job.description ?? undefined,
+          jobUrl: job.jobUrl ?? undefined,
+          postedDate: job.postedDate ?? undefined,
+          easyApplyAvailable: job.easyApplyAvailable ?? false,
           matchScore: matchResult.score,
         });
 
@@ -197,9 +198,9 @@ class AutomationScheduler {
           // Record application
           await createApplication({
             userId,
-            linkedinJobId: job.linkedinJobId,
-            company: job.company,
-            jobTitle: job.title,
+            linkedinJobId: job.linkedinJobId ?? undefined,
+            company: job.company ?? undefined,
+            jobTitle: job.title ?? undefined,
             status: "submitted",
             submittedAt: new Date(),
           });
@@ -212,7 +213,7 @@ class AutomationScheduler {
           // Log success
           await createApplicationLog({
             userId,
-            linkedinJobId: job.linkedinJobId,
+            linkedinJobId: job.linkedinJobId ?? undefined,
             action: "apply",
             status: "success",
             message: `Applied to ${job.title} at ${job.company}. Match score: ${matchResult.score}`,

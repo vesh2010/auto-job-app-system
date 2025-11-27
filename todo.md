@@ -68,3 +68,40 @@
 - [ ] Create user documentation
 - [ ] Create troubleshooting guide
 - [ ] Setup monitoring and alerting
+
+## Manual Approval Workflow (Phase 5)
+- [x] Create job review page showing matched jobs before applying
+- [x] Add approve/reject buttons for each job
+- [x] Implement batch approval functionality
+- [x] Update automation scheduler to respect approval workflow
+- [x] Add approval statistics to dashboard
+- [x] Create notification when new jobs are ready for review
+
+## Resume Parsing & Skills Extraction (Phase 6)
+- [ ] Integrate resume parsing library (pdfjs/pdf-parse)
+- [ ] Extract text from uploaded resume
+- [ ] Parse skills, experience, and education from resume
+- [ ] Store extracted skills in database
+- [ ] Improve job matching with skill-based scoring
+- [ ] Create skills display in profile page
+- [ ] Add skill-to-job matching visualization
+
+## Email Notifications (Phase 7)
+- [ ] Configure email service (SendGrid/Nodemailer)
+- [ ] Create email templates for notifications
+- [ ] Send daily summary of applications submitted
+- [ ] Send alerts for interview invitations
+- [ ] Send alerts for job offers
+- [ ] Add email preference settings
+- [ ] Create email unsubscribe functionality
+- [ ] Test email delivery
+
+## Testing & Deployment (Phase 8)
+- [ ] Integration tests for approval workflow
+- [ ] Integration tests for resume parsing
+- [ ] Integration tests for email notifications
+- [ ] Manual testing with real LinkedIn account
+- [ ] Performance testing with large job batches
+- [ ] Security audit of email handling
+- [ ] Create deployment checklist
+- [ ] Document all new features

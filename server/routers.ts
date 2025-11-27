@@ -17,6 +17,8 @@ import {
   getApplicationLogs,
   createApplicationLog,
   getJobListings,
+  getPendingJobsForApproval,
+  createJobApproval,
 } from "./db";
 
 export const appRouter = router({
@@ -153,7 +155,6 @@ export const appRouter = router({
       .mutation(async ({ ctx, input }) => {
         await createApplication({
           userId: ctx.user.id,
-          jobListingId: input.jobListingId,
           linkedinJobId: input.linkedinJobId,
           company: input.company,
           jobTitle: input.jobTitle,
@@ -198,6 +199,49 @@ export const appRouter = router({
       .query(async ({ ctx, input }) => {
         const jobs = await getJobListings(ctx.user.id, input.limit, input.offset);
         return jobs;
+      }),
+
+    getPendingForApproval: protectedProcedure
+      .input(
+        z.object({
+          limit: z.number().default(50),
+        })
+      )
+      .query(async ({ ctx, input }) => {
+        const jobs = await getPendingJobsForApproval(ctx.user.id, input.limit);
+        return jobs;
+      }),
+
+    approveJob: protectedProcedure
+      .input(
+        z.object({
+          jobId: z.number(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        await createJobApproval({
+          userId: ctx.user.id,
+          jobListingId: input.jobId,
+          decision: "approved",
+        });
+        return { success: true };
+      }),
+
+    rejectJob: protectedProcedure
+      .input(
+        z.object({
+          jobId: z.number(),
+          reason: z.string().optional(),
+        })
+      )
+      .mutation(async ({ ctx, input }) => {
+        await createJobApproval({
+          userId: ctx.user.id,
+          jobListingId: input.jobId,
+          decision: "rejected",
+          reason: input.reason,
+        });
+        return { success: true };
       }),
   }),
 

@@ -15,6 +15,13 @@
       "when": 1764005630742,
       "tag": "0001_secret_nightcrawler",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1764052173071,
+      "tag": "0002_dashing_polaris",
+      "breakpoints": true
     }
   ]
 }
